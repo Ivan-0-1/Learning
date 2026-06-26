@@ -1,0 +1,22 @@
+import random
+
+number = random.randint(1, 10000)
+guessed = False
+tries = 0
+print("Guess a number from 1 to 10,000.")
+
+while not guessed:
+    try:
+        guess = int(input("Enter your guess: "))
+        tries += 1 
+        
+        if guess < number:
+            print("Too low! Try again.")
+        elif guess > number:
+            print("Too high! Try again.")
+        else:
+            print(f"You guessed it! Total tries: {tries}")
+            guessed = True
+            
+    except ValueError:
+        print("That's not a valid number! Please enter digits only.")
